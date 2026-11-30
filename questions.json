@@ -1,0 +1,167 @@
+[
+  {
+    "id": 1,
+    "difficulty": "easy",
+    "question": "What is the capital city of Japan?",
+    "choices": {
+      "A": "Seoul",
+      "B": "Tokyo",
+      "C": "Bangkok"
+    },
+    "answerKey": "cGgH"
+  },
+  {
+    "id": 2,
+    "difficulty": "easy",
+    "question": "Which planet in our solar system is known as the Red Planet?",
+    "choices": {
+      "A": "Mars",
+      "B": "Venus",
+      "C": "Jupiter"
+    },
+    "answerKey": "c2gE"
+  },
+  {
+    "id": 3,
+    "difficulty": "easy",
+    "question": "What gas do plants primarily absorb from the atmosphere during photosynthesis?",
+    "choices": {
+      "A": "Nitrogen",
+      "B": "Oxygen",
+      "C": "Carbon Dioxide"
+    },
+    "answerKey": "cmgG"
+  },
+  {
+    "id": 4,
+    "difficulty": "easy",
+    "question": "How many continents are there on Earth according to the standard seven-continent model?",
+    "choices": {
+      "A": "Six",
+      "B": "Seven",
+      "C": "Eight"
+    },
+    "answerKey": "dWgH"
+  },
+  {
+    "id": 5,
+    "difficulty": "easy",
+    "question": "What is the chemical symbol for water?",
+    "choices": {
+      "A": "H2O",
+      "B": "CO2",
+      "C": "O2"
+    },
+    "answerKey": "dGgE"
+  },
+  {
+    "id": 6,
+    "difficulty": "medium",
+    "question": "Which element on the periodic table has the chemical symbol 'Au'?",
+    "choices": {
+      "A": "Silver",
+      "B": "Gold",
+      "C": "Aluminum"
+    },
+    "answerKey": "d2gH"
+  },
+  {
+    "id": 7,
+    "difficulty": "medium",
+    "question": "In what year did the Apollo 11 mission first land humans on the Moon?",
+    "choices": {
+      "A": "1965",
+      "B": "1969",
+      "C": "1972"
+    },
+    "answerKey": "dmgH"
+  },
+  {
+    "id": 8,
+    "difficulty": "medium",
+    "question": "Which river is the longest in South America?",
+    "choices": {
+      "A": "Orinoco River",
+      "B": "Paraná River",
+      "C": "Amazon River"
+    },
+    "answerKey": "eWgG"
+  },
+  {
+    "id": 9,
+    "difficulty": "medium",
+    "question": "Who painted the ceiling of the Sistine Chapel in Vatican City?",
+    "choices": {
+      "A": "Michelangelo",
+      "B": "Leonardo da Vinci",
+      "C": "Raphael"
+    },
+    "answerKey": "eGgE"
+  },
+  {
+    "id": 10,
+    "difficulty": "medium",
+    "question": "What is the hardest naturally occurring mineral on the Mohs scale?",
+    "choices": {
+      "A": "Quartz",
+      "B": "Corundum",
+      "C": "Diamond"
+    },
+    "answerKey": "cGJ/DQ=="
+  },
+  {
+    "id": 11,
+    "difficulty": "hard",
+    "question": "Which ancient city was buried by the eruption of Mount Vesuvius in 79 AD alongside Herculaneum?",
+    "choices": {
+      "A": "Pompeii",
+      "B": "Carthage",
+      "C": "Ephesus"
+    },
+    "answerKey": "cGN/Dw=="
+  },
+  {
+    "id": 12,
+    "difficulty": "hard",
+    "question": "What is the SI unit of electrical resistance?",
+    "choices": {
+      "A": "Volt",
+      "B": "Ampere",
+      "C": "Ohm"
+    },
+    "answerKey": "cGB/DQ=="
+  },
+  {
+    "id": 13,
+    "difficulty": "hard",
+    "question": "Which strait separates Asia from North America at their closest point?",
+    "choices": {
+      "A": "Strait of Malacca",
+      "B": "Bering Strait",
+      "C": "Strait of Gibraltar"
+    },
+    "answerKey": "cGF/DA=="
+  },
+  {
+    "id": 14,
+    "difficulty": "hard",
+    "question": "In mathematics, what is the value of 0! (zero factorial)?",
+    "choices": {
+      "A": "0",
+      "B": "1",
+      "C": "Undefined"
+    },
+    "answerKey": "cGZ/DA=="
+  },
+  {
+    "id": 15,
+    "difficulty": "hard",
+    "question": "Which layer of Earth's atmosphere contains the majority of the ozone layer?",
+    "choices": {
+      "A": "Troposphere",
+      "B": "Mesosphere",
+      "C": "Stratosphere"
+    },
+    "answerKey": "cGd/DQ=="
+  }
+]

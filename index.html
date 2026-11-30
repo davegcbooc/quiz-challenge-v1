@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>General Knowledge Quiz Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Ambient Geometric Background -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="geo-shape shape-circle"></div>
+    <div class="geo-shape shape-triangle"></div>
+    <div class="geo-shape shape-square"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Top Navigation Header (Hidden on Home Screen) -->
+  <header id="top-bar" class="top-bar hidden">
+    <button
+      id="btn-home-nav"
+      class="icon-btn"
+      type="button"
+      aria-label="Return to Home Menu"
+      title="Return to Home Menu"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>HOME</span>
+    </button>
+    <div class="brand-badge">
+      <span class="badge-symbols">○ △ □</span>
+      <span class="badge-text">ARENA PROTOCOL</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <!-- ==================== SCREEN 1: HOME MENU ==================== -->
+    <section id="screen-home" class="screen active" aria-labelledby="main-title">
+      <div class="hero-card">
+        <div class="geometric-emblem" aria-hidden="true">
+          <span class="sym-circle"></span>
+          <span class="sym-triangle"></span>
+          <span class="sym-square"></span>
+        </div>
+        <p class="eyebrow">PASS-AND-PLAY SURVIVAL TRIVIA</p>
+        <h1 id="main-title" class="game-title">
+          GENERAL KNOWLEDGE<br />
+          <span class="accent-pink">QUIZ CHALLENGE</span>
+        </h1>
+        <p class="game-subtitle">
+          Step into the arena. Beat the clock across three escalating tiers of difficulty, claim your rank, and outscore every challenger on this terminal.
+        </p>
+
+        <div class="home-actions">
+          <button id="btn-start-game" class="btn btn-primary" type="button">
+            <span>START GAME</span>
+            <span class="btn-arrow" aria-hidden="true">→</span>
+          </button>
+
+          <button
+            id="btn-open-leaderboard"
+            class="btn btn-secondary"
+            type="button"
+            disabled
+            aria-disabled="true"
+            title="Complete at least one quiz to unlock rankings"
+          >
+            <span>RANKING / LEADERBOARD</span>
+          </button>
+        </div>
+        <p id="ranking-hint" class="helper-note">
+          Complete a match to unlock the local hall of fame.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: PLAYER NAME SETUP ==================== -->
+    <section id="screen-name" class="screen" aria-labelledby="name-title">
+      <div class="panel-card">
+        <div class="step-indicator">STEP 01 // CONTESTANT REGISTRATION</div>
+        <h2 id="name-title" class="panel-title">ENTER PLAYER NAME</h2>
+        <p class="panel-desc">
+          Identify yourself before entering the arena. Your score will be logged to the local terminal leaderboard.
+        </p>
+
+        <form id="form-player-name" novalidate>
+          <div class="input-group">
+            <label for="input-player-name" class="sr-only">Player Name</label>
+            <input
+              type="text"
+              id="input-player-name"
+              class="text-input"
+              placeholder="e.g. Player 456 or Alex"
+              maxlength="24"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <div class="panel-actions">
+            <button
+              id="btn-proceed-name"
+              class="btn btn-primary"
+              type="submit"
+              disabled
+            >
+              <span>PROCEED</span>
+              <span class="btn-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: DIFFICULTY SELECTION ==================== -->
+    <section id="screen-difficulty" class="screen" aria-labelledby="diff-title">
+      <div class="panel-card wide-panel">
+        <div class="step-indicator">
+          STEP 02 // CONTESTANT: <span id="display-setup-name" class="accent-cyan">PLAYER</span>
+        </div>
+        <h2 id="diff-title" class="panel-title">SELECT DIFFICULTY TIER</h2>
+        <p class="panel-desc">
+          Choose your risk level. Once selected, the first question begins immediately.
+        </p>
+
+        <!-- Error Alert Container for JSON Fetch/Validation Issues -->
+        <div id="quiz-error-banner" class="error-banner hidden" role="alert"></div>
+
+        <div class="difficulty-grid">
+          <button
+            type="button"
+            class="diff-card diff-easy"
+            data-difficulty="easy"
+          >
+            <div class="diff-icon" aria-hidden="true">○</div>
+            <h3>EASY</h3>
+            <p class="diff-meta">5 Questions • 10s / Question</p>
+            <p class="diff-desc">Foundational world facts, geography, and everyday science.</p>
+          </button>
+
+          <button
+            type="button"
+            class="diff-card diff-medium"
+            data-difficulty="medium"
+          >
+            <div class="diff-icon" aria-hidden="true">△</div>
+            <h3>MEDIUM</h3>
+            <p class="diff-meta">5 Questions • 10s / Question</p>
+            <p class="diff-desc">Deeper historical milestones, physics, and cultural trivia.</p>
+          </button>
+
+          <button
+            type="button"
+            class="diff-card diff-hard"
+            data-difficulty="hard"
+          >
+            <div class="diff-icon" aria-hidden="true">□</div>
+            <h3>HARD</h3>
+            <p class="diff-meta">5 Questions • 17s / Question</p>
+            <p class="diff-desc">Complex analytical challenges and specialized general knowledge.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 4: QUIZ GAMEPLAY ==================== -->
+    <section id="screen-quiz" class="screen" aria-labelledby="question-text">
+      <div class="quiz-container">
+        <!-- HUD Bar -->
+        <div class="quiz-hud">
+          <div class="hud-item">
+            <span class="hud-label">PLAYER</span>
+            <span id="hud-player-name" class="hud-value accent-cyan">-</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">TIER</span>
+            <span id="hud-difficulty" class="hud-value">-</span>
+          </div>
+          <div class="hud-item">
+            <span class="hud-label">QUESTION</span>
+            <span id="hud-progress" class="hud-value">1 / 5</span>
+          </div>
+          <div class="hud-item timer-hud">
+            <span class="hud-label">TIME LEFT</span>
+            <span id="hud-timer-text" class="hud-value timer-digits">10.0s</span>
+          </div>
+        </div>
+
+        <!-- Animated Countdown Progress Bar -->
+        <div class="timer-track" role="progressbar" aria-label="Question Time Remaining" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100">
+          <div id="timer-bar-fill" class="timer-fill"></div>
+        </div>
+
+        <!-- Question Card -->
+        <div class="question-box">
+          <h2 id="question-text" class="question-heading">Loading question...</h2>
+
+          <div id="choices-container" class="choices-list" role="group" aria-label="Answer Choices">
+            <button type="button" class="choice-btn" data-choice="A">
+              <span class="choice-key">A</span>
+              <span id="choice-text-A" class="choice-label">Option A</span>
+            </button>
+            <button type="button" class="choice-btn" data-choice="B">
+              <span class="choice-key">B</span>
+              <span id="choice-text-B" class="choice-label">Option B</span>
+            </button>
+            <button type="button" class="choice-btn" data-choice="C">
+              <span class="choice-key">C</span>
+              <span id="choice-text-C" class="choice-label">Option C</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 5: RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="screen" aria-labelledby="results-title">
+      <div class="panel-card">
+        <div class="step-indicator">ROUND COMPLETE // SCORE RECORDED</div>
+        <h2 id="results-title" class="panel-title">CHALLENGE COMPLETE</h2>
+        <p id="results-message" class="panel-desc">
+          Your performance has been logged to the terminal rankings.
+        </p>
+
+        <div class="results-summary">
+          <div class="stat-row">
+            <span class="stat-label">CONTESTANT</span>
+            <span id="res-player-name" class="stat-val accent-cyan">-</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">DIFFICULTY LEVEL</span>
+            <span id="res-difficulty" class="stat-val">-</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">CORRECT ANSWERS</span>
+            <span id="res-correct" class="stat-val">0 of 5</span>
+          </div>
+          <div class="stat-highlight-grid">
+            <div class="highlight-box">
+              <span class="highlight-label">FINAL SCORE</span>
+              <span id="res-score" class="highlight-value accent-pink">0/5</span>
+            </div>
+            <div class="highlight-box">
+              <span class="highlight-label">ACCURACY</span>
+              <span id="res-percentage" class="highlight-value accent-cyan">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="results-actions">
+          <button id="btn-play-again" class="btn btn-primary" type="button">
+            <span>PLAY AGAIN</span>
+          </button>
+          <button id="btn-results-leaderboard" class="btn btn-secondary" type="button">
+            <span>VIEW LEADERBOARD</span>
+          </button>
+          <button id="btn-results-home" class="btn btn-ghost" type="button">
+            <span>HOME MENU</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 6: LEADERBOARD ==================== -->
+    <section id="screen-leaderboard" class="screen" aria-labelledby="lb-title">
+      <div class="panel-card wide-panel">
+        <div class="lb-header">
+          <div>
+            <div class="step-indicator">TERMINAL ARCHIVE // LOCAL RANKINGS</div>
+            <h2 id="lb-title" class="panel-title">PLAYER LEADERBOARD</h2>
+          </div>
+          <button id="btn-clear-rankings" class="btn btn-danger" type="button">
+            CLEAR ALL
+          </button>
+        </div>
+
+        <div id="leaderboard-content" class="leaderboard-sections">
+          <!-- Populated dynamically by script.js -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== CUSTOM CONFIRMATION MODAL ==================== -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <h3 id="modal-title" class="modal-heading">CONFIRM ACTION</h3>
+      <p id="modal-message" class="modal-body">Are you sure you want to proceed?</p>
+      <div class="modal-actions">
+        <button id="btn-modal-cancel" class="btn btn-ghost" type="button">CANCEL</button>
+        <button id="btn-modal-confirm" class="btn btn-danger" type="button">CONFIRM</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
